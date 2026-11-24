@@ -262,19 +262,19 @@ mode: single
 `ha_scripts/generate_new_image.sh`: Image Generation from Hugging Face API
 
 This script uses a text-to-image AI to create an image for a given prompt to display this on the ePaper displays. 
-It integrates with the Hugging Face Inference API (FLUX.1-schnell) to generate images based on a specified prompt, processes the resulting image, and organizes backups for future use.
-- Sends a prompt to the Hugging Face model API (FLUX.1-schnell) to generate an image to display on the epaper screen a high-resolution .jpg image of the specified dimensions.
+It integrates with the Hugging Face Inference API to generate images based on a specified prompt, processes the resulting image, and organizes backups for future use.
+- Sends a prompt to the Hugging Face model API to generate an image to display on the epaper screen a high-resolution .jpg image of the specified dimensions.
 - Converts the generated .jpg image to a .png format using ffmpeg.
 - Automatically creates a timestamped backup of the processed image in a designated backup directory.
 - Captures detailed curl logs to trace the API call for debugging purposes
+- Falls back automatically to a random grayscale photo from Lorem Picsum (see below) if the AI call fails for any reason, so the frame still gets a fresh image for the day.
 
-> **Note on Hugging Face free tier:**  
-> The script uses the `hf-inference` provider via `https://router.huggingface.co/hf-inference/models/...`, which is HF's own native serverless backend and works with the free monthly credits included in every HF account ($0.10/month for free users, $2.00/month for PRO users).  
-> Other providers such as `fal-ai` require separate pre-paid credits and will not work on the free tier.  
-> As of April 2026, only **3 text-to-image models** are available on `hf-inference`:
-> - `black-forest-labs/FLUX.1-schnell` — best quality, currently used
-> - `stabilityai/stable-diffusion-xl-base-1.0`
-> - `stabilityai/stable-diffusion-3-medium-diffusers`
+> **⚠️ Update November 2026 — Hugging Face free tier is effectively gone:**
+> The script's calls to the `hf-inference` provider (`https://router.huggingface.co/hf-inference/models/...`) have started failing in production with:
+> `Error: Purchase pre-paid credits to continue using Inference Providers. Alternatively, subscribe to PRO to get monthly included credits.`
+> The included free credit (officially under $0.10/month per HF's own pricing page) is no longer enough to run this script on a recurring schedule — expect it to silently fall back to the Lorem Picsum image below once that's used up. If you want reliable AI image generation you currently need a paid HF plan, or to point the script at a different provider with a usable free tier yourself (e.g. Cloudflare Workers AI had a free daily Neuron allowance covering SDXL/FLUX.1-schnell as of late 2026 — not integrated here).
+>
+> Earlier note, kept for reference: the script previously used `black-forest-labs/FLUX.1-schnell`, which was deprecated on `hf-inference` in August 2026. It now requests `stabilityai/stable-diffusion-3-medium-diffusers`, which is a *gated* model — you must accept its license at https://huggingface.co/stabilityai/stable-diffusion-3-medium-diffusers with the account matching your bearer token, or the API returns a 403 on top of the credits issue above.
 
 
 #### Lorem Picsum picture
