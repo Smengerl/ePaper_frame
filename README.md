@@ -56,7 +56,34 @@ Renderings / Prototype:
 > Please check the position of the wire clips on your frame before printing.  
 > Depending on the position, you should print either the `frame_lower_clips` **or** `frame_higher_clips` version.
 
+### Print time and material
 
+**Slicer settings:** Bambu Studio, printer Bambu Lab H2D 0.4 mm nozzle, process *0.20mm Standard @BBL H2D* (2 walls, 5 top / 3 bottom layers), textured PEI plate, one part per plate. PETG, 15 % grid infill, supports (tree, auto) only for `esp_box`.
+
+The STL files are already turned into print orientation: load them as they are (the picture shows each part on the bed). Times and weights are slicer estimates, not measured prints.
+
+**Frame with higher clips**
+
+| Part | On the print bed | Qty | Orientation | Time each | Weight each |
+| ---- | ---------------- | --- | ----------- | --------- | ----------- |
+| `frame_higher_clips.stl` | <img src="print/png/frame_higher_clips.png" width="200"/> | 1 | as loaded | 1 h 17 min | 39 g |
+| `display_backplate.stl` | <img src="print/png/display_backplate.png" width="200"/> | 1 | as loaded | 1 h 11 min | 49 g |
+| `esp_box.stl` | <img src="print/png/esp_box.png" width="200"/> | 1 | as loaded, enable supports | 30 min | 8.9 g |
+| `display_cable_box.stl` | <img src="print/png/display_cable_box.png" width="200"/> | 1 | as loaded | 29 min | 2.7 g |
+| **Total** | | | | **3 h 26 min** | **100 g** |
+
+**Frame with lower clips (instead of frame_higher_clips)**
+
+| Part | On the print bed | Qty | Orientation | Time each | Weight each |
+| ---- | ---------------- | --- | ----------- | --------- | ----------- |
+| `frame_lower_clips.stl` | <img src="print/png/frame_lower_clips.png" width="200"/> | 1 | as loaded | 1 h 14 min | 36 g |
+
+**Optional, for wall hanging**
+
+| Part | On the print bed | Qty | Orientation | Time each | Weight each |
+| ---- | ---------------- | --- | ----------- | --------- | ----------- |
+| `long_grid.stl` | <img src="print/png/long_grid.png" width="200"/> | 1 | as loaded | 25 min | 2.7 g |
+| `short_grid.stl` | <img src="print/png/short_grid.png" width="200"/> | 1 | as loaded | 19 min | 1.5 g |
 
 ### Required screws
 
