@@ -9,7 +9,7 @@
 A 3D printed ePaper picture frame that shows a new picture every day, built with ESP32 and ESPHome. Let an AI generate a new image each morning, or show any picture from the web: the frame itself is universal, and it is fully integrated into Home Assistant.
 
 - A robust 3D printed structure fitting into a regular 13x18cm IKEA picture frame (e.g. RÖDALM)
-- Can be used in portrait and landscape mode
+- Can be hung in portrait or landscape mode (the firmware currently renders portrait only)
 - Home Assistant integration for flexible usage
 - Example code (e.g. AI image generator)
 - Power saving due to ESP32 deep sleep support
@@ -55,10 +55,11 @@ Renderings / Prototype:
 > IKEA has changed the position of the wire clips on the back of their picture frames in newer batches ([see Issue #1](https://github.com/Smengerl/ePaper_frame/issues/1)).  
 > Please check the position of the wire clips on your frame before printing.  
 > Depending on the position, you should print either the `frame_lower_clips` **or** `frame_higher_clips` version.
+> The difference seems to depend on the production year of the IKEA frame. These are the two variants I have come across; there may be others.
 
 ### Print time and material
 
-**Slicer settings:** Bambu Studio, printer Bambu Lab H2D 0.4 mm nozzle, process *0.20mm Standard @BBL H2D* (2 walls, 5 top / 3 bottom layers), textured PEI plate, one part per plate. PETG, 15 % grid infill, supports (tree, auto) only for `esp_box`.
+**Slicer settings:** Bambu Studio, printer Bambu Lab H2D 0.4 mm nozzle, process *0.20mm Standard @BBL H2D* (2 walls, 5 top / 3 bottom layers), textured PEI plate, one part per plate. PETG, 15 % grid infill, supports (tree, auto) for `esp_box` and `display_backplate`.
 
 The STL files are already turned into print orientation: load them as they are (the picture shows each part on the bed). Times and weights are slicer estimates, not measured prints.
 
@@ -67,10 +68,10 @@ The STL files are already turned into print orientation: load them as they are (
 | Part | On the print bed | Qty | Orientation | Time each | Weight each |
 | ---- | ---------------- | --- | ----------- | --------- | ----------- |
 | `frame_higher_clips.stl` | <img src="print/png/frame_higher_clips.png" width="200"/> | 1 | as loaded | 1 h 17 min | 39 g |
-| `display_backplate.stl` | <img src="print/png/display_backplate.png" width="200"/> | 1 | as loaded | 1 h 11 min | 49 g |
+| `display_backplate.stl` | <img src="print/png/display_backplate.png" width="200"/> | 1 | as loaded, enable supports | 1 h 26 min | 52 g |
 | `esp_box.stl` | <img src="print/png/esp_box.png" width="200"/> | 1 | as loaded, enable supports | 30 min | 8.9 g |
 | `display_cable_box.stl` | <img src="print/png/display_cable_box.png" width="200"/> | 1 | as loaded | 29 min | 2.7 g |
-| **Total** | | | | **3 h 26 min** | **100 g** |
+| **Total** | | | | **3 h 42 min** | **103 g** |
 
 **Frame with lower clips (instead of frame_higher_clips)**
 
@@ -91,12 +92,34 @@ The STL files are already turned into print orientation: load them as they are (
 | --------- | ------- | -------- |
 | Screw     | M2 6mm  | 4        |
 | Screw     | M2 10mm | 14       |
+| Cable ties | small  | a few, for the ESP board and the USB cable |
+
+Where the screws go:
+
+| Screws    | Joint |
+| --------- | ----- |
+| 8 × M2 10mm | `display_backplate` to the frame; 4 of them also pass through the grids if you use them (2 per grid) |
+| 2 × M2 10mm | `display_cable_box` to the frame; they also pass through `long_grid` if you use it |
+| 4 × M2 10mm | `esp_box` |
+| 4 × M2 6mm  | display adapter board on `display_cable_box` |
 
 ### Assembly
 
 ![assembly](./print/assembly.gif)
 
+The unit goes into the IKEA frame **with the glass and the passe-partout** left in.
+
+#### Cable routing
+
+<img src="./print/photos/back.jpg" alt="back side with cable routing" width="600"/>
+
+1. The flat cable of the display (brown) leaves through the slot between the two arms of `display_cable_box`.
+2. Plug it into the adapter board, which is screwed onto `display_cable_box` with the four M2 6mm screws.
+3. Run the white extension cable from the adapter board straight across the backplate to the driver board in `esp_box`, printed side facing up. The cable is longer than needed: a rubber band takes up the spare length (a pragmatic fix).
+4. Secure the driver board with a cable tie, lead the USB cable through the cable holder and fix it there with a second cable tie.
+
 Note that you can insert the ESP in its mount facing upside down in case you want to access the GPIO pins that would otherwise be on the backside.
+The USB-C connector of current driver boards fits through the cable holder.
 Also you can mount the ESP box facing the cable holder in the other direction than shown in the assembly video if this allows you for better mounting of the cable in you home.  
 
 
@@ -108,14 +131,17 @@ Also you can mount the ESP box facing the cable holder in the other direction th
 | Unit price | Quantity | Partname | Thumbnail | Note |
 | ---------- | -------- | -------- | --------- | ---- |
 | 5-10 USD | 1 | ESP32 Dev Module | <img src="https://www.waveshare.com/w/upload/7/77/E-Paper-ESP32-Driver-Board-01.jpg" alt="esp32" width="300"/> | Easiest way is to use pre-assembled display boards such as [this one](https://www.waveshare.com/wiki/E-Paper_ESP32_Driver_Board) |
-| 50 USD | 1 | 7,5" ePaper Display HAT | <img src="https://www.waveshare.com/w/upload/thumb/d/d9/7.5inch-e-paper-hat-b-4.jpg/450px-7.5inch-e-paper-hat-b-4.jpg" alt="ePaper" width="300"/> | There a dozens of different epaper displays available which require different configuration. I used [this one](https://www.waveshare.com/7.5inch-e-Paper-B.htm) |
+| 50 USD | 1 | 7,5" ePaper panel | <img src="https://www.waveshare.com/w/upload/thumb/d/d9/7.5inch-e-paper-hat-b-4.jpg/450px-7.5inch-e-paper-hat-b-4.jpg" alt="ePaper" width="300"/> | There a dozens of different epaper displays available which require different configuration. I used [this one](https://www.waveshare.com/7.5inch-e-Paper-B.htm). Only the panel is mounted in the frame, no HAT board. |
+| - | 1 | FFC adapter board | - | Connects the flat cable of the panel to the extension cable, screwed onto `display_cable_box` |
+| - | 1 | FFC extension cable | - | Adapter board to driver board |
+| - | 1 | USB cable and power supply | - | The board in the photos has Micro-USB; boards with USB-C fit the cable holder as well |
 
-*Please note that this hat has no PSRAM as most other ESP32 development boards and is therefore limited in terms of use for memory intesive graphic operations (downloading images from the web, decoding images at runtime etc) 
+*Please note that this driver board has no PSRAM as most other ESP32 development boards and is therefore limited in terms of use for memory intesive graphic operations (downloading images from the web, decoding images at runtime etc) 
 
 ### Schematics
 
 If you use the out-of-the-box solution from waveshare mentioned above, this is a working configuration and pinout for the display:
-- Display model 50inV2alt
+- Display model `7.50in-bV3` (B/W rendering; panels with the "V3" sticker on the back). Other tested settings are noted in [`device_basics.yaml`](./esphome_src/epaper_display_packages/device_basics.yaml)
 - SPI CLK: GPIO13
 - SPI MOSI: GPIO14
 - CS: GPIO15
@@ -123,7 +149,11 @@ If you use the out-of-the-box solution from waveshare mentioned above, this is a
 - RESET: GPIO26 (Reset duration 2ms)
 - BUSY: GPIO25 (Inverted!)
 
-If you are using the preassembled component mentioned above, there is no need for any further wiring. Just connect the flat wire of the display to the hat and you are good to go. For further details see waveshare's wiki: https://www.waveshare.com/wiki/7.5inch_e-Paper_HAT_(B)_Manual#ESP32.2F8266
+DIP switches on the driver board:
+- Switch 1 (display config): **B** (0.47 Ω, the setting for the 7.5inch e-Paper (B), see [Waveshare's wiki](https://www.waveshare.com/wiki/E-Paper_ESP32_Driver_Board))
+- Switch 2 (interface): **ON**
+
+If you use the driver board with its adapter as mentioned above, there is no need for any further wiring: see [Cable routing](#cable-routing).
 
 
 ## Usage
@@ -151,7 +181,7 @@ Features
 
 Source code is under `./esphome_src`
 
-- `/epaper_display.yaml`: main file for ESP home configuration, contains the relevant source code, imports all following packages
+- `/epaper-display.yaml`: main file for ESP home configuration, contains the relevant source code, imports all following packages
 - `/epaper_display_packages/device_basics.yaml`: Basic hardware related configuration for ESP and display, no logic
 - `/shared_packages/debug_basics.yaml`: Adds debug releated entities (optional), generic - not limited to use in this project
 - `/shared_packages/deep_sleep.yaml`: Contains all deep sleep related code (optional), generic - not limited to use in this project
@@ -159,6 +189,8 @@ Source code is under `./esphome_src`
 - `/secrets.yaml.example`: Template for the credentials the config expects
 
 Before flashing, copy [`esphome_src/secrets.yaml.example`](./esphome_src/secrets.yaml.example) to `[homeassistant]/config/esphome/secrets.yaml` and fill in your own values (`wifi_ssid`, `wifi_password`, `epaper_api_key`, `epaper_ota_pw`, `epaper_fallback_pw`). `secrets.yaml` is git-ignored.
+
+Copy the content of `esphome_src` to `[homeassistant]/config/esphome` and flash the device the usual way, see the ESPHome guide [Getting started with Home Assistant](https://esphome.io/guides/getting_started_hassio/).
 
 ### home assistant automation
 
@@ -280,6 +312,7 @@ mode: single
 
 - Make sure to have the scripts set to executable via chmod
 - Adapt the parameters in the script as needed
+- The scripts load their settings from `/config/esphome/epaper_display_packages/`: copy `ha_scripts/standard_config.sh` there. `generate_new_image.sh` also needs a file `hugging_face_bearer_token.sh` in the same folder, containing `BEARER_TOKEN=<your Hugging Face token>`
 - Make the scripts usable as actions in HA automations via commandline, shell or remotecommandline addons. Note that HA command line commands must not take longer than 60s while the free tier of hugging face AI models might take longer to provide a result. You might want to use the remotecommandline addon (https://github.com/koying/ha-remote-command-line.git) instead, which allows to set a custom timeout - it runs the script synchronously and blocks the calling automation until it exits, so the timeout you configure is a hard ceiling on how long that automation (and therefore your device's wake time) can stall. `generate_new_image.sh`'s own primary API call is capped at 60s (`curl --max-time`), with a 90s-capped Picsum fallback on failure, so a `command_timeout` around 180s (60s + 90s + a buffer for ffmpeg/backup) covers the worst case without leaving it open-ended.
 - Double check if your HA has ffmpeg installed. For this, you need to execute the command in the HA docker container, use `docker container exec homeassistant ls /usr/bin | less. Note that you need to disable protection mode in terminal to run this command. Also you might want to configure ffmpeg for homeassistant as well by adding a configuration entry in your configuration.yaml. See ffmpeg integration description.
 
@@ -306,7 +339,7 @@ It integrates with the Hugging Face Inference API to generate images based on a 
 
 #### Lorem Picsum picture
 
-`ha_scripts/get_lorem_picsum.sh`: Get random picture from Lorem Picsum API
+`ha_scripts/get_lorem_picsum_potd.sh`: Get random picture from Lorem Picsum API
 
 This script automates the process of downloading a random grayscale image from Lorem Picsum, converting it to PNG format, and backing up both the original and processed images.
 
