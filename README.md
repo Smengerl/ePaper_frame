@@ -115,7 +115,7 @@ The unit goes into the IKEA frame **with the glass and the passe-partout** left 
 
 1. The flat cable of the display (brown) leaves through the slot between the two arms of `display_cable_box`.
 2. Plug it into the adapter board, which is screwed onto `display_cable_box` with the four M2 6mm screws.
-3. Run the white extension cable from the adapter board straight across the backplate to the driver board in `esp_box`, printed side facing up. A rubber band can hold the spare length together.
+3. Run the white extension cable from the adapter board straight across the backplate to the driver board in `esp_box`, printed side facing up. The cable is longer than needed: a rubber band takes up the spare length (a pragmatic fix).
 4. Secure the driver board with a cable tie, lead the USB cable through the cable holder and fix it there with a second cable tie.
 
 Note that you can insert the ESP in its mount facing upside down in case you want to access the GPIO pins that would otherwise be on the backside.
@@ -131,20 +131,27 @@ Also you can mount the ESP box facing the cable holder in the other direction th
 | Unit price | Quantity | Partname | Thumbnail | Note |
 | ---------- | -------- | -------- | --------- | ---- |
 | 5-10 USD | 1 | ESP32 Dev Module | <img src="https://www.waveshare.com/w/upload/7/77/E-Paper-ESP32-Driver-Board-01.jpg" alt="esp32" width="300"/> | Easiest way is to use pre-assembled display boards such as [this one](https://www.waveshare.com/wiki/E-Paper_ESP32_Driver_Board) |
-| 50 USD | 1 | 7,5" ePaper Display HAT | <img src="https://www.waveshare.com/w/upload/thumb/d/d9/7.5inch-e-paper-hat-b-4.jpg/450px-7.5inch-e-paper-hat-b-4.jpg" alt="ePaper" width="300"/> | There a dozens of different epaper displays available which require different configuration. I used [this one](https://www.waveshare.com/7.5inch-e-Paper-B.htm) |
+| 50 USD | 1 | 7,5" ePaper Display HAT | <img src="https://www.waveshare.com/w/upload/thumb/d/d9/7.5inch-e-paper-hat-b-4.jpg/450px-7.5inch-e-paper-hat-b-4.jpg" alt="ePaper" width="300"/> | There a dozens of different epaper displays available which require different configuration. I used [this one](https://www.waveshare.com/7.5inch-e-Paper-B.htm). Only the panel is mounted in the frame, no HAT board. |
+| - | 1 | FFC adapter board | - | Connects the flat cable of the panel to the extension cable, screwed onto `display_cable_box` |
+| - | 1 | FFC extension cable | - | Adapter board to driver board |
+| - | 1 | USB cable and power supply | - | The board in the photos has Micro-USB; boards with USB-C fit the cable holder as well |
 
 *Please note that this hat has no PSRAM as most other ESP32 development boards and is therefore limited in terms of use for memory intesive graphic operations (downloading images from the web, decoding images at runtime etc) 
 
 ### Schematics
 
 If you use the out-of-the-box solution from waveshare mentioned above, this is a working configuration and pinout for the display:
-- Display model 50inV2alt
+- Display model `7.50in-bV3` (B/W rendering; panels with the "V3" sticker on the back). Other tested settings are noted in [`device_basics.yaml`](./esphome_src/epaper_display_packages/device_basics.yaml)
 - SPI CLK: GPIO13
 - SPI MOSI: GPIO14
 - CS: GPIO15
 - DC: GPIO27
 - RESET: GPIO26 (Reset duration 2ms)
 - BUSY: GPIO25 (Inverted!)
+
+DIP switches on the driver board:
+- Switch 1 (display config): **B** (0.47 Ω, the setting for the 7.5inch e-Paper (B), see [Waveshare's wiki](https://www.waveshare.com/wiki/E-Paper_ESP32_Driver_Board))
+- Switch 2 (interface): **ON**
 
 If you are using the preassembled component mentioned above, there is no need for any further wiring. Just connect the flat wire of the display to the hat and you are good to go. For further details see waveshare's wiki: https://www.waveshare.com/wiki/7.5inch_e-Paper_HAT_(B)_Manual#ESP32.2F8266
 
