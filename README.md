@@ -98,8 +98,8 @@ Where the screws go:
 
 | Screws    | Joint |
 | --------- | ----- |
-| 8 × M2 10mm | `display_backplate` to the frame, 6 of them also pass through the grids if you use them |
-| 2 × M2 10mm | `display_cable_box` |
+| 8 × M2 10mm | `display_backplate` to the frame; 4 of them also pass through the grids if you use them (2 per grid) |
+| 2 × M2 10mm | `display_cable_box` to the frame; they also pass through `long_grid` if you use it |
 | 4 × M2 10mm | `esp_box` |
 | 4 × M2 6mm  | display adapter board on `display_cable_box` |
 
@@ -131,12 +131,12 @@ Also you can mount the ESP box facing the cable holder in the other direction th
 | Unit price | Quantity | Partname | Thumbnail | Note |
 | ---------- | -------- | -------- | --------- | ---- |
 | 5-10 USD | 1 | ESP32 Dev Module | <img src="https://www.waveshare.com/w/upload/7/77/E-Paper-ESP32-Driver-Board-01.jpg" alt="esp32" width="300"/> | Easiest way is to use pre-assembled display boards such as [this one](https://www.waveshare.com/wiki/E-Paper_ESP32_Driver_Board) |
-| 50 USD | 1 | 7,5" ePaper Display HAT | <img src="https://www.waveshare.com/w/upload/thumb/d/d9/7.5inch-e-paper-hat-b-4.jpg/450px-7.5inch-e-paper-hat-b-4.jpg" alt="ePaper" width="300"/> | There a dozens of different epaper displays available which require different configuration. I used [this one](https://www.waveshare.com/7.5inch-e-Paper-B.htm). Only the panel is mounted in the frame, no HAT board. |
+| 50 USD | 1 | 7,5" ePaper panel | <img src="https://www.waveshare.com/w/upload/thumb/d/d9/7.5inch-e-paper-hat-b-4.jpg/450px-7.5inch-e-paper-hat-b-4.jpg" alt="ePaper" width="300"/> | There a dozens of different epaper displays available which require different configuration. I used [this one](https://www.waveshare.com/7.5inch-e-Paper-B.htm). Only the panel is mounted in the frame, no HAT board. |
 | - | 1 | FFC adapter board | - | Connects the flat cable of the panel to the extension cable, screwed onto `display_cable_box` |
 | - | 1 | FFC extension cable | - | Adapter board to driver board |
 | - | 1 | USB cable and power supply | - | The board in the photos has Micro-USB; boards with USB-C fit the cable holder as well |
 
-*Please note that this hat has no PSRAM as most other ESP32 development boards and is therefore limited in terms of use for memory intesive graphic operations (downloading images from the web, decoding images at runtime etc) 
+*Please note that this driver board has no PSRAM as most other ESP32 development boards and is therefore limited in terms of use for memory intesive graphic operations (downloading images from the web, decoding images at runtime etc) 
 
 ### Schematics
 
@@ -153,7 +153,7 @@ DIP switches on the driver board:
 - Switch 1 (display config): **B** (0.47 Ω, the setting for the 7.5inch e-Paper (B), see [Waveshare's wiki](https://www.waveshare.com/wiki/E-Paper_ESP32_Driver_Board))
 - Switch 2 (interface): **ON**
 
-If you are using the preassembled component mentioned above, there is no need for any further wiring. Just connect the flat wire of the display to the hat and you are good to go. For further details see waveshare's wiki: https://www.waveshare.com/wiki/7.5inch_e-Paper_HAT_(B)_Manual#ESP32.2F8266
+If you use the driver board with its adapter as mentioned above, there is no need for any further wiring: see [Cable routing](#cable-routing).
 
 
 ## Usage
@@ -181,7 +181,7 @@ Features
 
 Source code is under `./esphome_src`
 
-- `/epaper_display.yaml`: main file for ESP home configuration, contains the relevant source code, imports all following packages
+- `/epaper-display.yaml`: main file for ESP home configuration, contains the relevant source code, imports all following packages
 - `/epaper_display_packages/device_basics.yaml`: Basic hardware related configuration for ESP and display, no logic
 - `/shared_packages/debug_basics.yaml`: Adds debug releated entities (optional), generic - not limited to use in this project
 - `/shared_packages/deep_sleep.yaml`: Contains all deep sleep related code (optional), generic - not limited to use in this project
