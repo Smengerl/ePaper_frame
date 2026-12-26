@@ -27,7 +27,7 @@ Check them if the result differs (`fusion_export.py --doc ePaper_Rahmen parts`):
 
 - Each of the seven parts has a print bed face (`mark`).
 - `_PCB`, `_display`, `_wooden_frame`, `_ESP` and `_light` are excluded from print (`exclude`). A leading `_` alone does not exclude a part.
-- Visible: `_wooden_frame`, `display_backplate`, `esp_box`, `display_cable_box`, `_ESP`, `_PCB`; all others hidden. `full.png` shows the visible ones.
+- Visible: `_wooden_frame`, `display_backplate`, `esp_box`, `display_cable_box`, `_ESP`, `_PCB`; all others hidden. `full.png` shows the visible ones from the current view: set an isometric view from front right above and zoom to fit before exporting.
 
 ### After the export
 

@@ -9,7 +9,7 @@
 A 3D printed ePaper picture frame that shows a new picture every day, built with ESP32 and ESPHome. Let an AI generate a new image each morning, or show any picture from the web: the frame itself is universal, and it is fully integrated into Home Assistant.
 
 - A robust 3D printed structure fitting into a regular 13x18cm IKEA picture frame (e.g. RÖDALM)
-- Can be used in portrait and landscape mode
+- Can be hung in portrait or landscape mode (the firmware currently renders portrait only)
 - Home Assistant integration for flexible usage
 - Example code (e.g. AI image generator)
 - Power saving due to ESP32 deep sleep support
@@ -55,10 +55,11 @@ Renderings / Prototype:
 > IKEA has changed the position of the wire clips on the back of their picture frames in newer batches ([see Issue #1](https://github.com/Smengerl/ePaper_frame/issues/1)).  
 > Please check the position of the wire clips on your frame before printing.  
 > Depending on the position, you should print either the `frame_lower_clips` **or** `frame_higher_clips` version.
+> The difference seems to depend on the production year of the IKEA frame. These are the two variants I have come across; there may be others.
 
 ### Print time and material
 
-**Slicer settings:** Bambu Studio, printer Bambu Lab H2D 0.4 mm nozzle, process *0.20mm Standard @BBL H2D* (2 walls, 5 top / 3 bottom layers), textured PEI plate, one part per plate. PETG, 15 % grid infill, supports (tree, auto) only for `esp_box`.
+**Slicer settings:** Bambu Studio, printer Bambu Lab H2D 0.4 mm nozzle, process *0.20mm Standard @BBL H2D* (2 walls, 5 top / 3 bottom layers), textured PEI plate, one part per plate. PETG, 15 % grid infill, supports (tree, auto) for `esp_box` and `display_backplate`.
 
 The STL files are already turned into print orientation: load them as they are (the picture shows each part on the bed). Times and weights are slicer estimates, not measured prints.
 
@@ -67,10 +68,10 @@ The STL files are already turned into print orientation: load them as they are (
 | Part | On the print bed | Qty | Orientation | Time each | Weight each |
 | ---- | ---------------- | --- | ----------- | --------- | ----------- |
 | `frame_higher_clips.stl` | <img src="print/png/frame_higher_clips.png" width="200"/> | 1 | as loaded | 1 h 17 min | 39 g |
-| `display_backplate.stl` | <img src="print/png/display_backplate.png" width="200"/> | 1 | as loaded | 1 h 11 min | 49 g |
+| `display_backplate.stl` | <img src="print/png/display_backplate.png" width="200"/> | 1 | as loaded, enable supports | 1 h 26 min | 52 g |
 | `esp_box.stl` | <img src="print/png/esp_box.png" width="200"/> | 1 | as loaded, enable supports | 30 min | 8.9 g |
 | `display_cable_box.stl` | <img src="print/png/display_cable_box.png" width="200"/> | 1 | as loaded | 29 min | 2.7 g |
-| **Total** | | | | **3 h 26 min** | **100 g** |
+| **Total** | | | | **3 h 42 min** | **103 g** |
 
 **Frame with lower clips (instead of frame_higher_clips)**
 
@@ -91,12 +92,25 @@ The STL files are already turned into print orientation: load them as they are (
 | --------- | ------- | -------- |
 | Screw     | M2 6mm  | 4        |
 | Screw     | M2 10mm | 14       |
+| Cable ties | small  | a few, for the ESP board and the USB cable |
+
+Where the screws go:
+
+| Screws    | Joint |
+| --------- | ----- |
+| 8 × M2 10mm | `display_backplate` to the frame, 6 of them also pass through the grids if you use them |
+| 2 × M2 10mm | `display_cable_box` |
+| 4 × M2 10mm | `esp_box` |
+| 4 × M2 6mm  | display adapter board on `display_cable_box` |
 
 ### Assembly
 
 ![assembly](./print/assembly.gif)
 
+The unit goes into the IKEA frame **with the glass and the passe-partout** left in.
+
 Note that you can insert the ESP in its mount facing upside down in case you want to access the GPIO pins that would otherwise be on the backside.
+The USB-C connector of current driver boards fits through the cable holder.
 Also you can mount the ESP box facing the cable holder in the other direction than shown in the assembly video if this allows you for better mounting of the cable in you home.  
 
 
@@ -159,6 +173,8 @@ Source code is under `./esphome_src`
 - `/secrets.yaml.example`: Template for the credentials the config expects
 
 Before flashing, copy [`esphome_src/secrets.yaml.example`](./esphome_src/secrets.yaml.example) to `[homeassistant]/config/esphome/secrets.yaml` and fill in your own values (`wifi_ssid`, `wifi_password`, `epaper_api_key`, `epaper_ota_pw`, `epaper_fallback_pw`). `secrets.yaml` is git-ignored.
+
+Copy the content of `esphome_src` to `[homeassistant]/config/esphome` and flash the device the usual way, see the ESPHome guide [Getting started with Home Assistant](https://esphome.io/guides/getting_started_hassio/).
 
 ### home assistant automation
 
@@ -280,6 +296,7 @@ mode: single
 
 - Make sure to have the scripts set to executable via chmod
 - Adapt the parameters in the script as needed
+- The scripts load their settings from `/config/esphome/epaper_display_packages/`: copy `ha_scripts/standard_config.sh` there. `generate_new_image.sh` also needs a file `hugging_face_bearer_token.sh` in the same folder, containing `BEARER_TOKEN=<your Hugging Face token>`
 - Make the scripts usable as actions in HA automations via commandline, shell or remotecommandline addons. Note that HA command line commands must not take longer than 60s while the free tier of hugging face AI models might take longer to provide a result. You might want to use the remotecommandline addon (https://github.com/koying/ha-remote-command-line.git) instead, which allows to set a custom timeout - it runs the script synchronously and blocks the calling automation until it exits, so the timeout you configure is a hard ceiling on how long that automation (and therefore your device's wake time) can stall. `generate_new_image.sh`'s own primary API call is capped at 60s (`curl --max-time`), with a 90s-capped Picsum fallback on failure, so a `command_timeout` around 180s (60s + 90s + a buffer for ffmpeg/backup) covers the worst case without leaving it open-ended.
 - Double check if your HA has ffmpeg installed. For this, you need to execute the command in the HA docker container, use `docker container exec homeassistant ls /usr/bin | less. Note that you need to disable protection mode in terminal to run this command. Also you might want to configure ffmpeg for homeassistant as well by adding a configuration entry in your configuration.yaml. See ffmpeg integration description.
 
@@ -306,7 +323,7 @@ It integrates with the Hugging Face Inference API to generate images based on a 
 
 #### Lorem Picsum picture
 
-`ha_scripts/get_lorem_picsum.sh`: Get random picture from Lorem Picsum API
+`ha_scripts/get_lorem_picsum_potd.sh`: Get random picture from Lorem Picsum API
 
 This script automates the process of downloading a random grayscale image from Lorem Picsum, converting it to PNG format, and backing up both the original and processed images.
 
