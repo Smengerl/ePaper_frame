@@ -109,6 +109,15 @@ Where the screws go:
 
 The unit goes into the IKEA frame **with the glass and the passe-partout** left in.
 
+#### Cable routing
+
+<img src="./print/photos/back.jpg" alt="back side with cable routing" width="600"/>
+
+1. The flat cable of the display (brown) leaves through the slot between the two arms of `display_cable_box`.
+2. Plug it into the adapter board, which is screwed onto `display_cable_box` with the four M2 6mm screws.
+3. Run the white extension cable from the adapter board straight across the backplate to the driver board in `esp_box`, printed side facing up. A rubber band can hold the spare length together.
+4. Secure the driver board with a cable tie, lead the USB cable through the cable holder and fix it there with a second cable tie.
+
 Note that you can insert the ESP in its mount facing upside down in case you want to access the GPIO pins that would otherwise be on the backside.
 The USB-C connector of current driver boards fits through the cable holder.
 Also you can mount the ESP box facing the cable holder in the other direction than shown in the assembly video if this allows you for better mounting of the cable in you home.  
