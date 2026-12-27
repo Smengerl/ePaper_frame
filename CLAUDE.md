@@ -41,4 +41,5 @@ Check them if the result differs (`fusion_export.py --doc ePaper_Rahmen parts`):
 - Look at the pictures. A pale slanted veil over a picture is a Fusion display error: close the design without saving, open it again and repeat.
 - Check `git diff --stat`. If an STL changed, slice it again and update weight and print time in `README.md`.
 - If a part was added, removed or renamed, update the parts tables, screws and assembly in `README.md`.
+- Compare the parts and screws with `fusion_export.py --doc ePaper_Rahmen bom`. The design models the four adapter board screws as M2x5, `README.md` lists M2 6mm.
 - The design is kept read-only (limit of 10 editable documents). If you unlock it for a change, save and lock it again.
