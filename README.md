@@ -86,6 +86,8 @@ The STL files are already turned into print orientation: load them as they are (
 | `long_grid.stl` | <img src="print/png/long_grid.png" width="200"/> | 1 | as loaded | 25 min | 2.7 g |
 | `short_grid.stl` | <img src="print/png/short_grid.png" width="200"/> | 1 | as loaded | 19 min | 1.5 g |
 
+The four small parts (`esp_box`, `display_cable_box` and the two grids) fit on one plate. This saves about half an hour compared to printing them one by one (slicer estimate).
+
 ### Required screws
 
 | Name      | Spec    | Required |
