@@ -56,7 +56,7 @@ A rendering can fail with `render job doesn't exist`; run the export again.
 
 Check them if the result differs (`fusion_export.py --doc ePaper_Rahmen parts`):
 
-- Each of the seven parts has a print bed face (`mark`).
+- Each of the seven parts has a print bed face (`mark`) and the material `PETG`. A new material also resets the colour.
 - `_PCB`, `_display`, `_wooden_frame`, `_ESP` and `_light` are excluded from print (`exclude`). A leading `_` alone does not exclude a part.
 - Visible: `_wooden_frame`, `display_backplate`, `esp_box`, `display_cable_box`, `long_grid`, `short_grid`, `_ESP`, `_PCB` and all screws; all others hidden. `full.png` shows the visible ones from the current view: before exporting set an isometric view from behind with `long_grid` on the far side (camera towards -x, +y, +z) and zoom to fit.
 - Named views, one rendering each (`fusion_export.py --doc ePaper_Rahmen views`). `long_grid` is at the top of all pictures. Screws need the grids shown, otherwise six of them float.
