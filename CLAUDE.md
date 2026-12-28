@@ -5,11 +5,28 @@
 | Files | Source |
 | ----- | ------ |
 | `print/stl`, `print/png`, `print/zsb`, `print/front.png`, `back.png`, `iso.png` | Fusion design `ePaper_Rahmen`, [AutoExporter](#keep-the-print-files-up-to-date) |
-| `print/assembly.gif` | Fusion design `ePaper_Rahmen`, storyboard in the workspace *Animation* |
+| `print/assembly.gif` | Fusion design `ePaper_Rahmen`, storyboard `Montage` in the workspace *Animation*, [video](#assembly-animation) |
 | `print/fusion_export.f3z` | Fusion design `ePaper_Rahmen`, *File > Export*, type *f3z* |
 | `print/photos` | photos |
 
 After a change of the design, renew all files that come from it.
+
+## Assembly animation
+
+`print/assembly.gif` is the storyboard `Montage` of the design `ePaper_Rahmen` (20 s), published as a video and converted to GIF.
+It follows the assembly steps in `README.md`: if a step changes there, change the storyboard too.
+
+1. Open `ePaper_Rahmen`, switch to the workspace *Animation* and activate the storyboard `Montage`.
+2. Switch view recording **on** (*View*), otherwise the video ignores the camera moves. While it is on, do not zoom, pan or
+   orbit: each move is recorded.
+3. *Publish > Publish Video*: current storyboard, 800 x 800. Save as MP4 on the computer, outside this repository.
+4. Convert it from the root of this repository, with the path of the video instead of `frame.mp4`:
+
+   ```bash
+   ffmpeg -y -i frame.mp4 -vf "fps=8,scale=700:-1,split[a][b];[a]palettegen=max_colors=64:stats_mode=full[p];[b][p]paletteuse=dither=none:diff_mode=rectangle" -loop 0 print/assembly.gif
+   ```
+
+5. Close the design without saving.
 
 ## Keep the print files up to date
 
